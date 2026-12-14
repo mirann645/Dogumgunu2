@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Canım Annem 💖</title>
+    <!-- Zarif ve okunaklı Google Fontları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Temel Sıfırlama ve Değişkenler */
+        :root {
+            --bg-gradient-1: #fff0f3;
+            --bg-gradient-2: #ffccd5;
+            --bg-gradient-3: #ffe5ec;
+            --primary-rose: #c9184a;
+            --soft-rose: #ff4d6d;
+            --gold-accent: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-dark: #4a1525;
+            --text-muted: #7a2e43;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(-45deg, #fff0f3, #ffccd5, #fce1e4, #fff5f7);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 1.25rem;
+        }
+
+        /* Arka Plan Yumuşak Renk Geçiş Animasyonu */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Arka Plan Kalp ve Parıltı Canvası */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ön Plan Konfeti ve Patlayan Kalpler Canvası */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Açılış Karşılama Zarfı / Butonu Katmanı */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 240, 243, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.04);
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .pulse-heart-btn {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.35), 0 0 0 8px rgba(255, 77, 109, 0.15);
+            animation: heartbeat 1.6s infinite;
+            position: relative;
+        }
+
+        .pulse-heart-btn::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-accent);
+            opacity: 0.7;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.12); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+            60% { transform: scale(1); }
+        }
+
+        .intro-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary-rose);
+            letter-spacing: 0.5px;
+        }
+
+        .intro-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1.25rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Ana Kutlama Kartı (Glassmorphism) */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 680px;
+            opacity: 0;
+            transform: translateY(28px) scale(0.96);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+
+        .main-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 28px;
+            padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.35rem, 4.5vw, 2.75rem);
+            box-shadow: 
+                0 25px 50px -12px rgba(164, 19, 60, 0.16),
+                0 0 0 1px rgba(212, 175, 55, 0.25) inset;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Kart Üstü Altın Parıltı Çizgisi */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            border-radius: 999px;
+        }
+
+        /* Üst Dekoratif Rozet */
+        .top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 243, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #9e6b14;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.12);
+        }
+
+        /* Ana Başlık */
+        .card-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--primary-rose);
+            margin-bottom: 1.25rem;
+            text-shadow: 0 2px 10px rgba(201, 24, 74, 0.1);
+        }
+
+        /* Dekoratif Ayırıcı */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 auto 1.5rem;
+            max-width: 240px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+        }
+
+        .divider-icon {
+            color: var(--soft-rose);
+            font-size: 1rem;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Mesaj Metni */
+        .message-box {
+            background: rgba(255, 255, 255, 0.52);
+            border-radius: 20px;
+            padding: clamp(1.25rem, 3.5vw, 1.85rem);
+            border: 1px solid rgba(255, 204, 213, 0.65);
+            margin-bottom: 1.75rem;
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.6);
+        }
+
+        .message-text {
+            font-size: clamp(1rem, 2.7vw, 1.14rem);
+            line-height: 1.85;
+            color: var(--text-dark);
+            font-weight: 400;
+            letter-spacing: 0.15px;
+        }
+
+        /* İmza Alanı */
+        .signature-area {
+            margin-bottom: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .signature-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .signature-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, 6vw, 2.85rem);
+            color: var(--primary-rose);
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(201, 24, 74, 0.12);
+        }
+
+        /* Etkileşimli Kutlama Butonu */
+        .celebrate-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.95rem 2rem;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 25px rgba(201, 24, 74, 0.35),
+                0 0 0 2px rgba(255, 255, 255, 0.4) inset;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celebrate-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 
+                0 14px 30px rgba(201, 24, 74, 0.45),
+                0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+        }
+
+        .celebrate-btn:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        .btn-heart {
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .celebrate-btn:hover .btn-heart {
+            transform: scale(1.25) rotate(8deg);
+        }
+
+        /* Sayaç Bildirimi (Minik Sevgi Sayacı) */
+        .love-counter {
+            margin-top: 0.85rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            min-height: 1.2rem;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Küçük Ekran Optimizasyonları */
+        @media (max-width: 480px) {
+            body {
+                padding: 0.9rem;
+            }
+            .glass-card {
+                border-radius: 24px;
+                padding: 1.6rem 1.15rem;
+            }
+            .message-box {
+                padding: 1.15rem 1rem;
+            }
+            .message-text {
+                line-height: 1.78;
+            }
+            .celebrate-btn {
+                width: 100%;
+                padding: 0.95rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Planda Süzülen Kalpler ve Altın Parıltılar -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Tıklama ile Patlayan Konfeti ve Kalp Efektleri -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Açılış Karşılama Ekranı (Zarf / Kalp Butonu) -->
+    <div id="intro-screen">
+        <div class="envelope-wrapper" id="open-card-trigger" role="button" tabindex="0" aria-label="Doğum günü mesajını aç">
+            <div class="pulse-heart-btn">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h1 class="intro-title">Canım Anneme Özel Bir Mesaj Var</h1>
+            <span class="intro-subtitle">✨ Açmak için kalbe dokun ✨</span>
+        </div>
+    </div>
+
+    <!-- Ana Kutlama Kartı -->
+    <main class="main-container" id="main-card">
+        <section class="glass-card">
+            <div class="top-badge">
+                <span>✨</span>
+                <span>İyi Ki Doğdun Canım Annem</span>
+                <span>✨</span>
+            </div>
+
+            <h2 class="card-header">Doğum Günün Kutlu Olsun</h2>
+
+            <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">💖</span>
+                <span class="divider-line"></span>
+            </div>
+
+            <div class="message-box">
+                <p class="message-text">
+                    Doğum günün kutlu olsun canım annem, her durumda, sızlanmadan, sarsılmadan yanımda, arkamda dimdik durduğun için çok çok teşekkür ederim. Bir gün bile bana, isteklerime, yaptıklarıma isyan etmediğin için sana çok minnettarım. İyi ki iyi ki annemsin, seninle her yönden gurur duyuyorum, mükemmel bir annesin. Doğum günün kutlu olsun, iyi ki varsın, iyi ki annemsin, dünyaya bir daha gelecek olsam ve annemi seçme şansım olsa, yine seni seçerdim 💖.
+                </p>
+            </div>
+
+            <div class="signature-area">
+                <span class="signature-label">Sonsuz Sevgimle</span>
+                <div class="signature-name">Seni çok seviyorum, Miran</div>
+            </div>
+
+            <button type="button" class="celebrate-btn" id="celebrate-btn">
+                <span class="btn-heart">💝</span>
+                <span>Kutla / Kalp Gönder</span>
+            </button>
+
+            <div class="love-counter" id="love-counter">
+                Kalp göndermek için butona dokunabilirsin ✨
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            // Canvas ve Bağlam Tanımları
+            const bgCanvas = document.getElementById('bg-canvas');
+            const bgCtx = bgCanvas.getContext('2d');
+            const fxCanvas = document.getElementById('fx-canvas');
+            const fxCtx = fxCanvas.getContext('2d');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            // Ekran Boyutlandırma Fonksiyonu
+            function resizeCanvases() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                bgCanvas.width = width * dpr;
+                bgCanvas.height = height * dpr;
+                bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                fxCanvas.width = width * dpr;
+                fxCanvas.height = height * dpr;
+                fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeCanvases);
+            resizeCanvases();
+
+            // Vektörel Kalp Çizim Yardımcı Fonksiyonu
+            function drawHeart(ctx, x, y, size, color, alpha = 1, rotation = 0) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+                ctx.fillStyle = color;
+
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                // Sol üst kavis
+                ctx.bezierCurveTo(
+                    0, 0,
+                    -size / 2, 0,
+                    -size / 2, topCurveHeight
+                );
+                // Sol alt kavis
+                ctx.bezierCurveTo(
+                    -size / 2, (size + topCurveHeight) / 2,
+                    0, (size + topCurveHeight) / 1.4,
+                    0, size
+                );
+                // Sağ alt kavis
+                ctx.bezierCurveTo(
+                    0, (size + topCurveHeight) / 1.4,
+                    size / 2, (size + topCurveHeight) / 2,
+                    size / 2, topCurveHeight
+                );
+                // Sağ üst kavis
+                ctx.bezierCurveTo(
+                    size / 2, 0,
+                    0, 0,
+                    0, topCurveHeight
+                );
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 1. ARKA PLAN SÜZÜLEN KALPLER VE PARILTILAR
+            const bgHearts = [];
+            const sparkles = [];
+            const heartColors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#c9184a', '#ffb3c1', '#d4af37'];
+
+            function initBackgroundParticles() {
+                const heartCount = Math.min(28, Math.floor(width / 35) + 12);
+                const sparkleCount = Math.min(45, Math.floor(width / 25) + 18);
+
+                bgHearts.length = 0;
+                sparkles.length = 0;
+
+                for (let i = 0; i < heartCount; i++) {
+                    bgHearts.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: 10 + Math.random() * 18,
+                        speedY: 0.35 + Math.random() * 0.65,
+                        wobbleSpeed: 0.01 + Math.random() * 0.02,
+                        wobbleOffset: Math.random() * Math.PI * 2,
+                        alpha: 0.15 + Math.random() * 0.28,
+                        color: heartColors[Math.floor(Math.random() * heartColors.length)],
+                        rotation: (Math.random() - 0.5) * 0.5
+                    });
+                }
+
+                for (let i = 0; i < sparkleCount; i++) {
+                    sparkles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: 1 + Math.random() * 2.2,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.02 + Math.random() * 0.03,
+                        color: Math.random() > 0.35 ? '#d4af37' : '#ffffff'
+                    });
+                }
+            }
+
+            initBackgroundParticles();
+
+            // 2. ÖN PLAN PATLAYAN KONFETİ VE KALP PARTİKÜLLERİ
+            const burstParticles = [];
+            const burstColors = ['#ff4d6d', '#c9184a', '#ff758f', '#d4af37', '#f7d060', '#ffccd5', '#e01e5a'];
+
+            function spawnCelebration(originX, originY, count = 65) {
+                for (let i = 0; i < count; i++) {
+                    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
+                    const speed = 4 + Math.random() * 11;
+                    const isHeart = Math.random() > 0.35; // %65 kalp, %35 altın/pembe konfeti
+
+                    burstParticles.push({
+                        x: originX + (Math.random() - 0.5) * 40,
+                        y: originY + (Math.random() - 0.5) * 20,
+                        vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 3,
+                        vy: Math.sin(angle) * speed - Math.random() * 3,
+                        gravity: 0.18 + Math.random() * 0.08,
+                        drag: 0.985,
+                        size: isHeart ? (10 + Math.random() * 12) : (6 + Math.random() * 6),
+                        color: burstColors[Math.floor(Math.random() * burstColors.length)],
+                        rotation: Math.random() * Math.PI * 2,
+                        rotationSpeed: (Math.random() - 0.5) * 0.15,
+                        alpha: 1,
+                        decay: 0.007 + Math.random() * 0.006,
+                        isHeart: isHeart
+                    });
+                }
+            }
+
+            // Ekranın üstünden süzülen ekstra kalp yağmuru
+            function spawnHeartRain(count = 24) {
+                for (let i = 0; i < count; i++) {
+                    burstParticles.push({
+                        x: Math.random() * width,
+                        y: -20 - Math.random() * 120,
+                        vx: (Math.random() - 0.5) * 1.8,
+                        vy: 2 + Math.random() * 3.5,
+                        gravity: 0.02,
+                        drag: 0.995,
+                        size: 12 + Math.random() * 14,
+                        color: burstColors[Math.floor(Math.random() * burstColors.length)],
+                        rotation: (Math.random() - 0.5) * 0.6,
+                        rotationSpeed: (Math.random() - 0.5) * 0.05,
+                        alpha: 1,
+                        decay: 0.0045,
+                        isHeart: true
+                    });
+                }
+            }
+
+            // Ana Animasyon Döngüsü
+            function animate() {
+                bgCtx.clearRect(0, 0, width, height);
+                fxCtx.clearRect(0, 0, width, height);
+
+                // Parıltıları çiz
+                for (let i = 0; i < sparkles.length; i++) {
+                    const s = sparkles[i];
+                    s.phase += s.speed;
+                    const alpha = 0.25 + Math.abs(Math.sin(s.phase)) * 0.65;
+
+                    bgCtx.save();
+                    bgCtx.globalAlpha = alpha;
+                    bgCtx.fillStyle = s.color;
+                    bgCtx.beginPath();
+                    bgCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    bgCtx.fill();
+                    bgCtx.restore();
+                }
+
+                // Süzülen arka plan kalplerini çiz
+                for (let i = 0; i < bgHearts.length; i++) {
+                    const h = bgHearts[i];
+                    h.y -= h.speedY;
+                    h.wobbleOffset += h.wobbleSpeed;
+                    const currentX = h.x + Math.sin(h.wobbleOffset) * 18;
+
+                    if (h.y < -30) {
+                        h.y = height + 30;
+                        h.x = Math.random() * width;
+                    }
+
+                    drawHeart(bgCtx, currentX, h.y, h.size, h.color, h.alpha, h.rotation);
+                }
+
+                // Patlayan konfeti ve kalpleri çiz
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                    const p = burstParticles[i];
+                    p.vx *= p.drag;
+                    p.vy = p.vy * p.drag + p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rotation += p.rotationSpeed;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0 || p.y > height + 50) {
+                        burstParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    if (p.isHeart) {
+                        drawHeart(fxCtx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                    } else {
+                        fxCtx.save();
+                        fxCtx.translate(p.x, p.y);
+                        fxCtx.rotate(p.rotation);
+                        fxCtx.globalAlpha = p.alpha;
+                        fxCtx.fillStyle = p.color;
+                        fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                        fxCtx.restore();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Sayfa Yüklendiğinde Animasyonu Başlat
+            window.addEventListener('load', function () {
+                animate();
+            });
+
+            // Etkileşim Kontrolleri
+            const introScreen = document.getElementById('intro-screen');
+            const openCardTrigger = document.getElementById('open-card-trigger');
+            const mainCard = document.getElementById('main-card');
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            const loveCounter = document.getElementById('love-counter');
+
+            let heartSentCount = 0;
+
+            function openCelebrationCard() {
+                introScreen.classList.add('hidden');
+                mainCard.classList.add('visible');
+
+                // Açılışta görkemli konfeti ve kalp patlaması
+                spawnCelebration(width / 2, height * 0.55, 85);
+                spawnHeartRain(25);
+            }
+
+            openCardTrigger.addEventListener('click', openCelebrationCard);
+            openCardTrigger.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openCelebrationCard();
+                }
+            });
+
+            // "Kutla / Kalp Gönder" Butonu Etkileşimi
+            celebrateBtn.addEventListener('click', function (e) {
+                const rect = celebrateBtn.getBoundingClientRect();
+                const btnCenterX = rect.left + rect.width / 2;
+                const btnCenterY = rect.top + rect.height / 2;
+
+                spawnCelebration(btnCenterX, btnCenterY, 55);
+                if (Math.random() > 0.4) {
+                    spawnHeartRain(15);
+                }
+
+                heartSentCount++;
+                const messages = [
+                    `Annene ${heartSentCount} kez sevgi dolu kalpler gönderildi 💖`,
+                    `İyi ki varsın canım annem! (${heartSentCount}. kutlama ✨)`,
+                    `Dünyanın en güzel annesine kucak dolusu sevgiler 🌹`
+                ];
+                loveCounter.textContent = messages[heartSentCount % messages.length];
+            });
+
+            // Ekranda herhangi bir yere dokunulduğunda minik kalp kıvılcımı
+            document.addEventListener('click', function (e) {
+                if (!introScreen.classList.contains('hidden')) return;
+                if (e.target.closest('#celebrate-btn')) return;
+                spawnCelebration(e.clientX, e.clientY, 14);
+            });
+        })();
+    </script>
+</body>
+</html>
